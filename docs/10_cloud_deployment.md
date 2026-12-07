@@ -99,3 +99,27 @@ Container Name: customer-retention-app
 Docker containerisation and local container execution are completed successfully.
 
 Cloud hosting and public internet deployment are still pending.
+
+## 12. Public Cloud Deployment – Completed
+
+The Customer Retention Platform has been deployed successfully using Streamlit Community Cloud.
+
+### Deployment Details
+
+- Hosting Platform: Streamlit Community Cloud
+- Source Repository: GitHub
+- Repository: https://github.com/priyamauryaa2025-star/Customer-Retention-Platform
+- Branch: main
+- Main Application File: app.py
+
+### Public Application URL
+
+https://priyamauryaa2025-star-customer-retention-platform-app-la07yg.streamlit.app/
+
+### Deployment Status
+
+- GitHub repository connected: Completed
+- Application deployed: Completed
+- Public application URL generated: Completed
+
+The application is now hosted online and accessible through its public URL.

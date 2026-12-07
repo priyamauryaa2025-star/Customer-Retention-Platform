@@ -83,3 +83,37 @@ The tests performed so far are local functional checks. Additional automated tes
 
 ## 9. Conclusion
 The local application tests confirmed that the main prediction, customer search, dashboard, and model performance features worked during testing. Further validation will be performed after packaging and cloud deployment.
+
+## 10. Automated Testing Results
+
+Automated testing was implemented using Pytest.
+
+### Test Files
+
+- tests/test_utils.py
+- tests/test_dataset.py
+
+### Test Coverage
+
+1. Customer tenure classification.
+2. New customer classification.
+3. Medium-term customer classification.
+4. Long-term customer classification.
+5. Boundary testing at 12 and 36 months.
+6. Dataset file existence.
+7. Dataset record count validation.
+8. Required dataset column validation.
+
+### Test Execution
+
+Command:
+
+python -m pytest tests/ -v
+
+### Results
+
+- Total test cases: 8
+- Passed: 8
+- Failed: 0
+
+All eight automated tests passed successfully.

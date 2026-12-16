@@ -3,6 +3,7 @@ import streamlit as st
 import pandas as pd
 import joblib
 from pathlib import Path
+from src.utils import categorize_tenure
 
 # Configure application
 st.set_page_config(
@@ -305,13 +306,7 @@ st.dataframe(
 st.divider()
 st.subheader("Tenure-wise Churn Analysis")
 
-def categorize_tenure(months):
-    if months <= 12:
-        return "New Customers (0-12 Months)"
-    elif months <= 36:
-        return "Medium-term Customers (13-36 Months)"
-    else:
-        return "Long-term Customers (Above 36 Months)"
+df["Tenure Group"] = df["tenure"].apply(categorize_tenure)
 
 df["Tenure Group"] = df["tenure"].apply(categorize_tenure)
 

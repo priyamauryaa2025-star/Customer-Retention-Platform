@@ -1,125 +1,177 @@
 # Cloud-Native Packaging and Deployment
 
 ## 1. Introduction
-The project is developed as a Streamlit-based customer intelligence and retention application. This document describes the packaging and deployment approach for making the application accessible through a cloud hosting platform.
 
-## 2. Current Application Environment
-The application has been developed and tested locally using:
-- Python 3.13
-- Streamlit
-- Pandas and NumPy
-- Scikit-learn
-- Joblib
-- Plotly, Matplotlib and Seaborn
+The project is developed as a Streamlit-based customer intelligence and retention application. This document describes the packaging, containerisation, and cloud deployment of the application.
+
+The application has been successfully containerised using Docker and deployed through Streamlit Community Cloud.
+
+## 2. Application Environment
+
+The application was developed and tested using the following technologies:
+
+- Programming Language: Python 3.13
+- User Interface: Streamlit
+- Data Processing: Pandas and NumPy
+- Machine Learning: Scikit-learn
+- Model Loading: Joblib
+- Data Visualisation: Plotly, Matplotlib and Seaborn
+- Containerisation: Docker
+- Cloud Hosting: Streamlit Community Cloud
+- Version Control: Git and GitHub
 
 ## 3. Project Components
+
 The main application components are:
-- `app.py`: Streamlit application.
+
+- `app.py`: Main Streamlit application.
+- `data/raw/Telco-Customer-Churn.csv`: Original customer dataset.
 - `data/processed/telco_customer_churn_cleaned.csv`: Cleaned customer dataset.
 - `models/balanced_logistic_churn_model.pkl`: Trained machine learning pipeline.
 - `docs/`: Project documentation.
 - `notebooks/`: Data exploration and model development notebooks.
+- `src/`: Reusable utility functions.
+- `tests/`: Automated test files.
+- `requirements.txt`: Python dependency list.
+- `Dockerfile`: Docker container configuration.
+- `.dockerignore`: Files and directories excluded from the Docker build context.
 
 ## 4. Dependency Management
-A `requirements.txt` file will list the Python libraries required to run the application.
 
-This helps ensure that the required dependencies can be installed consistently in another environment.
+A `requirements.txt` file was created to specify the Python libraries required to run the application.
 
-## 5. Containerisation
-Docker will be used to package the application and its dependencies into a container.
+The file includes:
 
-The planned container configuration includes:
-- A Python base image.
+- Streamlit
+- Pandas
+- Joblib
+- Scikit-learn
+
+These dependencies are installed during the Docker image build process.
+
+## 5. Containerisation Using Docker
+
+Docker was used to package the application and its dependencies into a container.
+
+The Docker configuration includes:
+
+- Python 3.13 Slim as the base image.
 - Installation of project dependencies.
 - Copying the application source code.
 - Including the required model and dataset files.
 - Exposing the Streamlit application port.
 - Starting the application using Streamlit.
 
-## 6. Cloud Deployment
-The planned deployment process is:
-1. Prepare the application and dependency files.
-2. Create and test a Docker image.
-3. Store the project source code in a GitHub repository.
-4. Select a compatible cloud hosting platform.
-5. Configure the application and deployment settings.
-6. Deploy the application.
-7. Test the live application using its public URL.
+## 6. Docker Implementation
 
-## 7. Deployment Validation
-After deployment, the following functions will be tested:
-- Application accessibility.
-- Model loading.
-- Customer churn prediction.
-- Churn probability display.
-- Risk classification.
-- Retention recommendations.
-- Customer search.
-- Dashboard visualisations.
-
-## 8. Security and Limitations
-The dataset used in this academic project is a sample dataset. Any real customer information used in a production deployment would require appropriate privacy, security, and access controls.
-
-The current cloud deployment is a planned implementation and will be marked complete only after the application has been successfully deployed and tested.
-
-## 9. Conclusion
-Containerisation and cloud deployment will make the project easier to reproduce and access outside the local development environment. Docker and a compatible cloud hosting platform will be used to package and deploy the Streamlit application.
-
-## 11. Docker Containerisation – Implementation Completed
-
-The Customer Retention Platform has been successfully containerised using Docker.
+The application was successfully containerised using Docker.
 
 ### Files Created
-- Dockerfile
-- requirements.txt
-- .dockerignore
+
+- `Dockerfile`
+- `requirements.txt`
+- `.dockerignore`
 
 ### Docker Image
-Image Name: customer-retention-platform
+
+Image Name: `customer-retention-platform`
 
 ### Docker Container
-Container Name: customer-retention-app
+
+Container Name: `customer-retention-app`
 
 ### Container Configuration
+
 - Application: Streamlit
 - Container Port: 8501
 - Local Port: 8501
 - Base Image: Python 3.13 Slim
 
 ### Implementation and Verification
+
 1. Built the Docker image successfully.
 2. Created and started the Docker container.
 3. Verified that the container became healthy.
 4. Confirmed that the cleaned dataset and trained model were included.
-5. Tested the application through http://localhost:8501.
-6. Verified dashboard, customer search and churn prediction functionality.
+5. Tested the application through `http://localhost:8501`.
+6. Verified dashboard functionality.
+7. Tested customer search and churn prediction functionality.
 
-### Current Deployment Status
+### Implementation Status
 
-Docker containerisation and local container execution are completed successfully.
+Docker image creation, container execution, and local application testing were completed successfully.
 
-Cloud hosting and public internet deployment are still pending.
+## 7. GitHub Repository Integration
 
-## 12. Public Cloud Deployment – Completed
+GitHub was used for version control and storing the project source code.
 
-The Customer Retention Platform has been deployed successfully using Streamlit Community Cloud.
+### Repository Details
+
+- Platform: GitHub
+- Repository: `https://github.com/priyamauryaa2025-star/Customer-Retention-Platform`
+- Branch: `main`
+
+The repository contains the application source code, dataset files, trained model, documentation, tests, and deployment configuration.
+
+The GitHub repository was connected to Streamlit Community Cloud for public application deployment.
+
+## 8. Public Cloud Deployment
+
+The Customer Retention Platform was successfully deployed using Streamlit Community Cloud.
 
 ### Deployment Details
 
 - Hosting Platform: Streamlit Community Cloud
 - Source Repository: GitHub
-- Repository: https://github.com/priyamauryaa2025-star/Customer-Retention-Platform
-- Branch: main
-- Main Application File: app.py
+- Branch: `main`
+- Main Application File: `app.py`
 
 ### Public Application URL
 
 https://priyamauryaa2025-star-customer-retention-platform-app-la07yg.streamlit.app/
 
-### Deployment Status
+### Deployment Process
 
-- GitHub repository connected: Completed
-- Application deployed: Completed
-- Public application URL generated: Completed
+1. Prepared the application and dependency files.
+2. Uploaded and maintained the project source code in GitHub.
+3. Connected the GitHub repository to Streamlit Community Cloud.
+4. Selected the `main` branch.
+5. Configured `app.py` as the main application file.
+6. Completed the deployment.
+7. Accessed and tested the application through its public URL.
 
-The application is now hosted online and accessible through its public URL.
+## 9. Deployment Validation
+
+The application was tested after deployment.
+
+The following functions were verified:
+
+- Public application accessibility.
+- Machine learning model loading.
+- Customer churn prediction.
+- Churn probability display.
+- Risk classification.
+- Retention recommendations.
+- Customer search.
+- Dashboard visualisations.
+- Customer analytics.
+
+The application was also tested locally using Docker, and its main functionalities worked as expected.
+
+## 10. Security and Limitations
+
+The dataset used in this academic project is a sample IBM Telco Customer Churn dataset.
+
+The current application is an academic prototype and is not a fully integrated enterprise CRM system.
+
+Production-level security, enterprise access controls, live telecom system integration, and comprehensive security testing are outside the current project scope.
+
+Any real customer information used in a production deployment would require appropriate privacy, security, and access controls.
+
+## 11. Conclusion
+
+The Customer Retention Platform was successfully packaged using Docker and deployed through Streamlit Community Cloud.
+
+Docker provides a reproducible container environment for running the application, while Streamlit Community Cloud makes the application accessible through a public URL.
+
+The completed implementation demonstrates application development, containerisation, version control, cloud deployment, and deployment validation.
